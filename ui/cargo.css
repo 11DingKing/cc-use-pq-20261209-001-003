@@ -43,6 +43,42 @@ th,td { padding:6px; border-bottom:1px solid var(--edge); text-align:left; overf
 #preview,#confirm { margin:6px 8px 8px 0; }
 #scan-status { min-height:23px; color:var(--accent); margin:6px 0; }
 #completed { border-left:4px solid var(--accent); padding-left:10px; }
+.muted { color:#5d7480; }
+
+/* 断线草稿三态：未发送 / 已发送结果不明 / 已确认，外加货态冲突待核 */
+.draft-state { display:flex; flex-direction:column; gap:2px; margin:4px 0 12px;
+  padding:10px 14px; border-radius:7px; border:1px solid var(--edge); border-left-width:5px;
+  background:#eef2f4; color:var(--ink); }
+.draft-state strong { font-size:1.02rem; }
+.draft-state span { font-size:.86rem; color:#43606c; }
+.draft-state[data-state="unsent"] { border-left-color:#5b7c8a; background:#eef4f6; }
+.draft-state[data-state="unknown"] { border-left-color:#b06a00; background:#fff4e0;
+  animation:cargo-pulse 1.6s ease-in-out infinite; }
+.draft-state[data-state="unknown"] strong { color:#8a5200; }
+.draft-state[data-state="conflict"] { border-left-color:#b3372f; background:#fdeceb; }
+.draft-state[data-state="conflict"] strong { color:#93261f; }
+.draft-state[data-state="confirmed"] { border-left-color:#1d7a46; background:#e9f6ee; }
+.draft-state[data-state="confirmed"] strong { color:#14613a; }
+@keyframes cargo-pulse { 0%,100% { box-shadow:0 0 0 0 #b06a0033; } 50% { box-shadow:0 0 0 5px #b06a0000; } }
+.chip { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.78rem; font-weight:650;
+  border:1px solid transparent; white-space:normal; }
+.chip-affected { color:#93261f; background:#f8d9d6; border-color:#e3aaa4; }
+.chip-clear { color:#5d5a12; background:#f6f1d2; border-color:#ddd28a; }
+.chip-saved { color:#14613a; background:#dcf0e4; border-color:#a9d6bd; }
+.conflict-box { margin:12px 0; padding:12px 14px; border:1px solid #e0a39d; border-left:5px solid #b3372f;
+  border-radius:8px; background:#fdf3f2; }
+.conflict-box h3 { color:#93261f; }
+.conflict-note { font-size:.86rem; color:#7a3a35; margin:6px 0 0; }
+.recovery-badge { display:inline-block; margin:4px 0 8px; padding:4px 10px; border-radius:6px;
+  background:#dcf0e4; color:#14613a; font-weight:650; font-size:.88rem; }
+.verify-bar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
+.verify-bar .secondary { background:#fff; color:var(--accent); border-color:var(--accent); }
+#manual-check { margin-top:10px; }
+#manual-check[data-ok="true"] { border-left:4px solid #1d7a46; padding-left:10px; }
+#manual-check[data-ok="false"] { border-left:4px solid #b3372f; padding-left:10px; }
+.check-ok { color:#14613a; font-weight:650; }
+.check-bad { color:#93261f; font-weight:650; }
+#manual-check a { font-size:.86rem; }
 @media (max-width:510px) {
   main { padding:12px; }
   .mast { padding:12px; align-items:start; }

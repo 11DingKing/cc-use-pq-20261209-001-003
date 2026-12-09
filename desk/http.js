@@ -61,7 +61,7 @@ async function loadRelease(directory) {
   return {manifest,paths};
 }
 
-export async function launch(directory,{port=0,extra=0,filename,writer,delay}={}) {
+export async function launch(directory,{port=0,extra=0,filename,writer,delay,confirmGate}={}) {
   const {manifest,paths}=await loadRelease(directory);
   const spec=demoNetwork(extra);
   const ledger=await custody(spec,{filename,writer});
@@ -118,7 +118,18 @@ export async function launch(directory,{port=0,extra=0,filename,writer,delay}={}
       else if (request.method==='POST' && url.pathname==='/api/preview') {
         json(response,200,ledger.preview(await receive(request)));
       } else if (request.method==='POST' && url.pathname==='/api/confirm') {
-        const receipt=await ledger.commit(await receive(request));
+        const payload=await receive(request);
+        const receipt=await ledger.commit(payload);
+        // 验收故障注入：凭证已 durable 登记后，可按闸门决定丢弃响应（模拟回执丢失）。
+        if (typeof confirmGate==='function') {
+          const verdict=await confirmGate({request,payload,receipt});
+          if (verdict==='drop') {
+            traffic.push({path:url.pathname,method:'POST',status:receipt.repeated?200:201,
+              bytes:Buffer.byteLength(JSON.stringify(receipt))});
+            request.socket.destroy();
+            return;
+          }
+        }
         json(response,receipt.repeated?200:201,receipt);
       } else throw new CargoError('METHOD','不支持此办理方式',405);
     } catch (error) {

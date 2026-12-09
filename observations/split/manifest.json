@@ -1,0 +1,66 @@
+{
+  "mode": "split",
+  "entry": "overview-b722b7f6.js",
+  "css": "cargo-8f5e630e5d5c79d4.css",
+  "initial": [
+    "overview-b722b7f6.js"
+  ],
+  "initialGzip": 2669,
+  "totalGzip": 15048,
+  "assets": {
+    "cargo-8f5e630e5d5c79d4.css": {
+      "type": "text/css; charset=utf-8",
+      "bytes": 5157,
+      "gzip": 1947,
+      "br": 1595,
+      "sha256": "8f5e630e5d5c79d40317249670e7b9952ee757c60eaceab8d2623dd367891f99"
+    },
+    "overview-b722b7f6.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 6769,
+      "gzip": 2669,
+      "br": 2249,
+      "sha256": "d0a51fdd9aa2e1160efe509594b9322034b786e284790e520b34fa31f693a5ff",
+      "imports": [],
+      "dynamic": [
+        "scans-0dcc350f.js",
+        "evidence-131c3576.js"
+      ],
+      "modules": [
+        "dom.js",
+        "labels.js",
+        "overview.js"
+      ]
+    },
+    "scans-0dcc350f.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 34393,
+      "gzip": 10364,
+      "br": 8729,
+      "sha256": "adde09f7478c08112c8c773f73af3cceca99e3d4108c27335ba43492c47e1389",
+      "imports": [
+        "overview-b722b7f6.js"
+      ],
+      "dynamic": [],
+      "modules": [
+        "scans.js",
+        "session.js"
+      ]
+    },
+    "evidence-131c3576.js": {
+      "type": "text/javascript; charset=utf-8",
+      "bytes": 5334,
+      "gzip": 2015,
+      "br": 1652,
+      "sha256": "f48498489eae935cbd17b6f3cfb33b535122372a93335927e6b99b54c1d60c2b",
+      "imports": [
+        "overview-b722b7f6.js"
+      ],
+      "dynamic": [],
+      "modules": [
+        "evidence.js"
+      ]
+    }
+  },
+  "id": "b9cc30a5b3156ed5319c002575ba0b434b95d08aca387d9b4a508fb03e57a109"
+}

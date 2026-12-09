@@ -1,6 +1,6 @@
 import {CargoError,code,commitOf,proof,requireCargo} from '../journey/schema.js';
 import {initialCargo,inspectDraft} from '../journey/handoff.js';
-import {cargoDetail,journal,queue,summarize} from '../journey/board.js';
+import {cargoDetail,journal,queue,summarize,draftChanges} from '../journey/board.js';
 import {stationBalance} from '../journey/reconcile.js';
 import {receiptCsv} from '../journey/receipt.js';
 import {archive} from './persistence.js';
@@ -62,8 +62,10 @@ export async function custody(spec,options={}) {
         return {...structuredClone(get(prior.number)),repeated:true};
       }
       const view=inspectDraft(spec,state.rows,request.draft);
-      requireCargo(view.ready && view.proof===request.proof,'DRAFT_CHANGED','货态或交接资格发生变化，请重新核对',
-        409,view);
+      if (!view.ready || view.proof!==request.proof) {
+        throw new CargoError('DRAFT_CHANGED','货态或交接资格发生变化，请重新核对',409,
+          {...view,changes:draftChanges(spec,state,request.draft)});
+      }
       const report=accepted(state,request,view);
       const next=[...entries,{request,report}];
       await archiveFile.save(next);

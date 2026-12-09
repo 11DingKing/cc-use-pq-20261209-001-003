@@ -67,3 +67,21 @@ export function journal(spec,state,station,limit) {
   return [...state.editions.values()].reverse().filter(report=>!station || report.station===station).slice(0,limit)
     .map(({number,revision,station,at,events})=>({number,revision,station,at,count:events.length}));
 }
+
+// 按草稿原顺序给出每票当前货态与最近一次正式凭证，供断线恢复后标出受影响票与别班回执。
+export function draftChanges(spec,state,draft) {
+  const lastByShipment=new Map();
+  for (const report of state.editions.values()) {
+    for (const event of report.events) {
+      lastByShipment.set(event.id,{number:report.number,action:event.action,at:report.at});
+    }
+  }
+  return draft.lines.map(line=>{
+    const id=spec.scans.get(line.barcode);
+    const row=state.rows.get(id);
+    const last=lastByShipment.get(id) ?? null;
+    return {barcode:line.barcode,id,action:line.action,phase:row.phase,revision:row.revision,
+      custodian:row.custodian,lastReceipt:last?.number ?? null,
+      lastAction:last?.action ?? null,lastAt:last?.at ?? null};
+  });
+}

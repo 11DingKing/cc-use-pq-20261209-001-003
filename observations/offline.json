@@ -1,0 +1,371 @@
+{
+  "generatedAt": "2026-12-09T03:33:19.013Z",
+  "browser": "141.0.7390.37",
+  "chromium": "141.0.7390.37",
+  "executablePath": "/ms-playwright/chromium-1194/chrome-linux/chrome",
+  "metric": "recoveryToVisibleMs 取自页面 Performance 时间线：online 事件处理中写入 recovery-detected，结果 DOM 渲染并经过两帧后写入 recovery-visible；nodeRestoreToVisibleMs 为 Node 侧从下发恢复仿真到选择器可见的墙钟。",
+  "scenarios": [
+    {
+      "id": "unknown-receipt",
+      "title": "未收到确认响应后重连：同编号重放只显示原回执",
+      "station": "cgo",
+      "groupBarcodes": [
+        "C10001",
+        "C10002"
+      ],
+      "requestId": "op-0ace9a70-80fc-4a3f-9987-1444a14b94b2",
+      "outageDwellMs": 700,
+      "measurement": {
+        "method": "浏览器 Performance 时间线：online 事件写入 recovery-detected，原回执渲染并双帧后写入 recovery-visible",
+        "recoveryToVisibleMs": 53.2,
+        "nodeRestoreToVisibleMs": 49,
+        "budgetMs": 5000,
+        "withinBudget": true,
+        "reconcileUploadBytes": 272,
+        "marks": {
+          "detected": 1218.5,
+          "visible": 1271.6999999955297,
+          "reconcileRequest": 1219,
+          "reconcileResponse": 1248,
+          "manualReady": 1420.8999999985099
+        },
+        "recoveryRequests": [
+          {
+            "path": "/api/confirm",
+            "startedAt": 1.4,
+            "durationMs": 26.8,
+            "status": 200,
+            "wireBytes": 1080,
+            "encodedBytes": 780,
+            "decodedBytes": 780
+          }
+        ],
+        "recoveryWireBytes": 1080,
+        "recoveryResponseBodyBytes": 780
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/options",
+          "status": 200,
+          "bytes": 483
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1167
+        },
+        {
+          "method": "POST",
+          "path": "/api/preview",
+          "status": 200,
+          "bytes": 896
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 201,
+          "bytes": 781
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 200,
+          "bytes": 780
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 200,
+          "bytes": 780
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 200,
+          "bytes": 780
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1169
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1169
+        },
+        {
+          "method": "GET",
+          "path": "/api/custody/handoff-1",
+          "status": 200,
+          "bytes": 764
+        }
+      ],
+      "pageResponses": [
+        {
+          "path": "/api/preview",
+          "status": 200
+        },
+        {
+          "path": "/api/confirm",
+          "status": 200
+        },
+        {
+          "path": "/api/queue",
+          "status": 200
+        },
+        {
+          "path": "/api/queue",
+          "status": 200
+        },
+        {
+          "path": "/api/custody/handoff-1",
+          "status": 200
+        }
+      ],
+      "pageErrors": [],
+      "reloadAvoided": {
+        "mainFrameNavigationsAfterLoad": 0,
+        "navigationType": "navigate"
+      },
+      "manualCheck": {
+        "clicked": true,
+        "resultOk": true,
+        "evidence": "人工核查结果核查通过：共 2 票，队列台账版本 1，对照凭证 1 份。标签原动作队列实际货态/责任方服务凭证核对结论C10001装机交运已交运 · 卢森堡货站handoff-1一致：服务货态与原回执 handoff-1 相同C10002装机交运已交运 · 卢森堡货站handoff-1一致：服务货态与原回执 handoff-1 相同队列与已完成凭证均与服务实际状态一致。"
+      },
+      "outcome": {
+        "saved": true,
+        "receipt": "handoff-1",
+        "receiptKind": "original-via-idempotent-replay",
+        "events": 2,
+        "queueRevision": 1,
+        "duplicateReceipts": 0,
+        "neverSucceeded": false
+      },
+      "assertions": [
+        "原组两票同一份 handoff-1",
+        "重试响应 200 repeated",
+        "界面仅一个 #completed 凭证",
+        "队列 revision=1 与服务一致",
+        "人工核查通过",
+        "未刷新整页",
+        "无页面脚本错误"
+      ]
+    },
+    {
+      "id": "competitor-first",
+      "title": "断线期间别班先交运：保留原组与受影响票，人工核对后手动继续",
+      "station": "cgo",
+      "groupBarcodes": [
+        "C10001",
+        "C10002"
+      ],
+      "affectedBarcode": "C10001",
+      "remainingBarcode": "C10002",
+      "requestId": "op-dfc67900-825c-4adb-85f2-0c31cb31b39e",
+      "rival": {
+        "context": "另一班组（独立 Chromium 上下文，全程联网）",
+        "receipt": "handoff-1",
+        "barcode": "C10001"
+      },
+      "outageDwellMs": 700,
+      "measurement": {
+        "method": "浏览器 Performance 时间线：online 事件写入 recovery-detected，冲突盒渲染并双帧后写入 recovery-visible",
+        "recoveryToVisibleMs": 48.8,
+        "nodeRestoreToVisibleMs": 42,
+        "budgetMs": 5000,
+        "withinBudget": true,
+        "reconcileUploadBytes": 272,
+        "marks": {
+          "detected": 1595.5,
+          "visible": 1644.2999999970198,
+          "reconcileRequest": 1595.7999999970198,
+          "reconcileResponse": 1622.7999999970198,
+          "manualReady": 1779.2999999970198
+        },
+        "recoveryRequests": [
+          {
+            "path": "/api/confirm",
+            "startedAt": 1.1,
+            "durationMs": 25.6,
+            "status": 409,
+            "wireBytes": 1323,
+            "encodedBytes": 1023,
+            "decodedBytes": 1023
+          }
+        ],
+        "recoveryWireBytes": 1323,
+        "recoveryResponseBodyBytes": 1023
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/options",
+          "status": 200,
+          "bytes": 483
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1167
+        },
+        {
+          "method": "GET",
+          "path": "/api/options",
+          "status": 200,
+          "bytes": 483
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1167
+        },
+        {
+          "method": "POST",
+          "path": "/api/preview",
+          "status": 200,
+          "bytes": 896
+        },
+        {
+          "method": "POST",
+          "path": "/api/preview",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 201,
+          "bytes": 461
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1168
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 409,
+          "bytes": 1023
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1168
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1168
+        },
+        {
+          "method": "GET",
+          "path": "/api/custody/handoff-1",
+          "status": 200,
+          "bytes": 444
+        },
+        {
+          "method": "POST",
+          "path": "/api/preview",
+          "status": 200,
+          "bytes": 527
+        },
+        {
+          "method": "POST",
+          "path": "/api/confirm",
+          "status": 201,
+          "bytes": 461
+        },
+        {
+          "method": "GET",
+          "path": "/api/queue",
+          "status": 200,
+          "bytes": 1169
+        }
+      ],
+      "pageResponses": [
+        {
+          "path": "/api/preview",
+          "status": 200
+        },
+        {
+          "path": "/api/confirm",
+          "status": 409
+        },
+        {
+          "path": "/api/queue",
+          "status": 200
+        },
+        {
+          "path": "/api/queue",
+          "status": 200
+        },
+        {
+          "path": "/api/custody/handoff-1",
+          "status": 200
+        },
+        {
+          "path": "/api/preview",
+          "status": 200
+        },
+        {
+          "path": "/api/confirm",
+          "status": 201
+        },
+        {
+          "path": "/api/queue",
+          "status": 200
+        }
+      ],
+      "pageErrors": [],
+      "reloadAvoided": {
+        "mainFrameNavigationsAfterLoad": 0,
+        "navigationType": "navigate"
+      },
+      "manualCheck": {
+        "clicked": true,
+        "resultOk": true,
+        "evidence": "人工核查结果核查通过：共 2 票，队列台账版本 1，对照凭证 1 份。标签原动作队列实际货态/责任方服务凭证核对结论C10001装机交运已交运 · 卢森堡货站handoff-1核对一致：该票已由其他班组凭证 handoff-1 办理（已交运），本组确未成功C10002装机交运待装机 · 郑州货站无正式凭证核对一致：该票仍为待装机，本组未保存、也未被自动交接队列与已完成凭证均与服务实际状态一致。"
+      },
+      "operatorContinuation": {
+        "removedAffected": "C10001",
+        "rePreviewedRemaining": [
+          "C10002"
+        ],
+        "explicitConfirmReceipt": "handoff-2",
+        "autoSplitAvoided": true
+      },
+      "outcome": {
+        "dutyGroupNeverSucceededAtRecovery": true,
+        "preservedGroup": [
+          "C10001",
+          "C10002"
+        ],
+        "affectedTicket": "C10001",
+        "competingReceipt": "handoff-1",
+        "remainingTicketHandedOnlyAfterManualAction": "handoff-2",
+        "queueRevisionFinal": 2
+      },
+      "assertions": [
+        "409 明细标出 C10001 与别班 handoff-1",
+        "原组两票与移除按钮完整保留",
+        "恢复窗口唯一确认请求为 409",
+        "人工核查通过且与队列/凭证一致",
+        "C10002 未被自动交接，仅在操作员移除受影响票并重新确认后成为 handoff-2",
+        "最终两票 airborne、两份凭证与队列 revision=2 对齐",
+        "未刷新整页",
+        "无页面脚本错误"
+      ]
+    }
+  ]
+}

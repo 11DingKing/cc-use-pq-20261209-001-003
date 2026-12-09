@@ -10,6 +10,9 @@ async function main() {
   } else if (mode==='verify') {
     const {verify}=await import('./checks/acceptance.js');
     await verify(resolve(directory==='build'?'observations':directory));
+  } else if (mode==='offline') {
+    const {verifyOffline}=await import('./checks/offline.js');
+    await verifyOffline(resolve(directory==='build'?'observations':directory));
   } else if (mode==='serve') {
     const service=await launch(resolve(directory),{
       port:Number(process.env.PORT ?? 4173),filename:process.env.CARGO_ARCHIVE ?? 'custody.json',

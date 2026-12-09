@@ -4,6 +4,6 @@
   "private":true,
   "type":"module",
   "engines":{"node":"22.23.4"},
-  "scripts":{"test":"node --test tests/*.test.js","build":"node cargo.js build","start":"node cargo.js serve","acceptance":"node cargo.js verify"},
+  "scripts":{"test":"node --test tests/*.test.js","build":"node cargo.js build","start":"node cargo.js serve","acceptance":"node cargo.js verify","offline":"node cargo.js offline"},
   "dependencies":{"playwright-core":"1.56.0","rollup":"3.29.5"}
 }
